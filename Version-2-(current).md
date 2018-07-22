@@ -28,7 +28,7 @@ We get those 18 bits by concatenating the next two bbytes into an address.
 00000 [00] "LD_" Take the bbyte at the memory location obtained from the next 2 bbytes and put it in the Register obtained from the last three bits of the switch section.
            [00000] [X] [_ _ _] <- ([_ _ _ _ _ _ _ _ _] & [_ _ _ _ _ _ _ _ _])
            The first bit of the switch is an "indirect" flag. If 1, take the memory location obtained from two bbtyes taken from the memory location and load that into the register.
-00001 [01] "STR" Take the Register obtained from the last three bits of the switch section and store it at the memory location obtained from the next 2 bbytes the Register obtained from the last three bits of the switch section.
+00001 [01] "STR" Take the Register obtained from the last three bits of the switch section and store it at the memory location obtained from the next 2 bbytes.
            [00000] [X] [_ _ _] -> ([_ _ _ _ _ _ _ _ _] & [_ _ _ _ _ _ _ _ _])
            The first bit of the switch is an "indirect" flag. If 1, take the Register and store it in the memory location obtained from two bbtyes taken from the memory location.
 00010 [02] "ADD" split the next bbyte into three Registers. Add Register 2 to Register 1 and store the result into Register 3.
