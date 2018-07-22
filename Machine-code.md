@@ -9,45 +9,49 @@
            [00000] [X] [_ _ _] -> ([_ _ _ _ _ _ _ _ _] & [_ _ _ _ _ _ _ _ _])
            The first bit of the switch is an "indirect" flag. If 1, take the Register and store it in the memory location obtained from two bbtyes taken from the memory location.
 00010 [02] "ADD" split the next bbyte into three Registers. Add Register 2 to Register 1 and store the result into Register 3.
+           When the first bit of switch is 1, then take the register obtained from the last 3 bits of the switch, Add the next bbyte to it and store it to the same register.
 00011 [03] "SUB" split the next bbyte into three Registers. Subtract Register 2 from Register 1 and store the result into Register 3.
-00100 [04] "CP_" Copy the From Register to the To Register. The To Register gets overwritten.
-00101 [05] "SWP" Swap the From Register and the To Register.
-00110 [06] "LDN" Load the next 9 bits into the To Register.
-00111 [07] "NEG" Take the twos complement negative of the From Register and store the result into the To Register.
+           When the first bit of switch is 1, then take the register obtained from the last 3 bits of the switch, subtract the next bbyte from it and store it to the same register.
+00100 [04] "CP_" split the next bbyte into three Registers. Copy Register 1 to Register 3.
+00101 [05] "SWP" Swap Register 1 and Register 3.
+00110 [06] "LDN" Take the register from the last 3 bits of the switch and Load the next bbyte into it.
+00111 [07] "NEG" Take the twos complement negative of Register 1 and store it as Register 3.
 ```
 
 ##### Logical Operations:  
 ```
-01000 [08] "AND" Logical AND the From Register and the To Register and store the result into the To Register.
-01001 [09] "NND" Logical NAND the From Register and the To Register and store the result into the To Register.
-01010 [10] "OR_" Logical OR the From Register and the To Register and store the result into the To Register.
-01011 [11] "NOR" Logical NOR the From Register and the To Register and store the result into the To Register.
-01100 [12] "XOR" Logical XOR the From Register and the To Register and store the result into the To Register.
-01101 [13] "SHR" Logical shift the From Register one bit to the right and store the result into the To Register.
-01110 [14] "SHL" Logical shift the From Register one bit to the left and store the result into the To Register.
-01111 [15] "NOT" Logical NOT the From Register and store the result into the To Register.
+01000 [08] "AND" Logical AND Register 1 with Register 2 and store the result into Register 3.
+01001 [09] "NND" Logical NAND Register 1 with Register 2 and store the result into Register 3.
+01010 [10] "OR_" Logical OR Register 1 with Register 2 and store the result into Register 3.
+01011 [11] "NOR" Logical NOR Register 1 with Register 2 and store the result into Register 3.
+01100 [12] "XOR" Logical XOR Register 1 with Register 2 and store the result into Register 3.
+01101 [13] "SHR" Logical shift Register 1 one bit to the right and store the result into Register 3.
+01110 [14] "SHL" Logical shift Register 1 one bit to the left and store the result into Register 3.
+01111 [15] "NOT" Logical NOT Register 1 and store the result into Register 3.
 ```
 
 ##### Jump Operations:  
+The idea is to use a logical jump to jump over the unconditional jump #22
 ```
-10000 [16] "JEQ" jump 2 bbytes ahead if the From Register equals the To Register.
-10001 [17] "NEQ" jump 2 bbytes ahead if the From Register does not equal the To Register.
-10010 [18] "JMT" jump 2 bbytes ahead if the From Register is more than the To Register.
-10011 [19] "NMT" jump 2 bbytes ahead if the From Register is not more than the To Register. (less than or equal to)
-10100 [20] "JLT" jump 2 bbytes ahead if the From Register is less than the To Register.
-10101 [21] "NLT" jump 2 bbytes ahead if the From Register is not less than the To Register. (more than or equal to)
-10110 [22] "JMP" jump to the memory location obtained from the last 2 bits of the instruction and the next bbyte.
-10111 [23] "NOP" jump to the next bbyte (No Operation)
+10000 [16] "JEQ" jump 4 bbytes ahead if Register 1 equals Register 3.
+10001 [17] "NEQ" jump 4 bbytes ahead if Register 1 does not equal Register 3.
+10010 [18] "JMT" jump 4 bbytes ahead if Register 1 is more than Register 3.
+10011 [19] "NMT" jump 4 bbytes ahead if Register 1 is not more than Register 3. (less than or equal to)
+10100 [20] "JLT" jump 4 bbytes ahead if Register 1 is less than Register 3.
+10101 [21] "NLT" jump 4 bbytes ahead if Register 1 is not less than Register 3. (more than or equal to)
+10110 [22] "JMP" jump to the memory location obtained from the next 2 bbytes.
+           The first bit of the switch is an "indirect" flag. If 1, take the memory location obtained from two bbtyes taken from the memory location and jump there instead.
+10111 [23] "NOP" jump to the next bbyte (No Operation).
 ```
 
 ##### Experimental Operations: (don't use these (except HLT))  
 ```
-11000 [24] "VID" output the From register in 9 bit color (3R3G3B) to a pixel array given by the last 2 bits of the instruction and the next bbyte. (512 color!)
-11001 [25] "BEP" beep a tone from 0 to 2^18 -1 given from concatenating the From Register to the To Register. (18 bit sound!)
-11010 [26] "MUL" multiply the From Register to the To Register and put the first bbyte into the From Register and the second bbyte into the To register. 
-11011 [27] "SER" Output the From register to a 9 pin serial connector on the back of the computer.
-11100 [28] "SAV" Save the From Register to the stack. (the stack is bottomless)
-11101 [29] "LDS" Load top of the stack to the To Register.
+11000 [24] "VID" output the register from the last 3 bits of switch in 9 bit color (3R3G3B) to a pixel array given by the next 2 bbytes. (512 color!) 512x512 resolution!)
+11001 [25] "BEP" beep a tone from 0 to 2^18 -1 given the next 2 bbytes. (18 bit sound!)
+11010 [26] "MUL" multiply register 1 to Register 2 and put the first bbyte into the switch register and the second bbyte into register 3. 
+11011 [27] "SER" Output the switch register to a 9 pin serial connector on the back of the computer.
+11100 [28] "SAV" Save the switch register to the stack. (the stack is bottomless)
+11101 [29] "LDS" Load top of the stack to the switch register.
 11110 [30] "CD_" Open/Close the CD tray/beer holder. (this is a joke)
 11111 [31] "HLT" Stop the computer. Output debug info if you have it.
 ```
