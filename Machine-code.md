@@ -21,6 +21,7 @@
 ##### Logical Operations:  
 ```
 01000 [08] "AND" Logical AND Register 1 with Register 2 and store the result into Register 3.
+           When the first bit of switch is 1, then take the register obtained from the last 3 bits of the switch, AND the next bbyte with it and store it to the switch register.
 01001 [09] "NND" Logical NAND Register 1 with Register 2 and store the result into Register 3.
 01010 [10] "OR_" Logical OR Register 1 with Register 2 and store the result into Register 3.
 01011 [11] "NOR" Logical NOR Register 1 with Register 2 and store the result into Register 3.
